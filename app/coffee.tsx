@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 export function Brand() {
-  return <a className="brand" href="#inicio" aria-label="Baja Coffee Services, inicio"><svg viewBox="0 0 40 40" width="39" height="39" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="currentColor"/><g transform="rotate(32 20 20)" stroke="var(--paper)" strokeWidth="1.6"><ellipse cx="20" cy="20" rx="8" ry="13"/><path d="M21 7c-7 10 5 16-2 26"/></g></svg><span><b>BAJA COFFEE</b><small>SERVICES</small></span></a>;
+  return <a className="brand" href="#inicio" aria-label="Baja Coffee Services, inicio"><Image src="/images/logo-baja.png" alt="" width={761} height={600} priority sizes="80px" /></a>;
 }
 
 export function Arrow({down=false}:{down?:boolean}) {
