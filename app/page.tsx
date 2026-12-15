@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Brand, Arrow, Catalogue } from './coffee';
+import { Brand, Arrow, Catalogue, Catalogues } from './coffee';
 
 export default function Home() {
   return <>
@@ -16,6 +16,7 @@ export default function Home() {
         <a className="down" href="#productos" aria-label="Ir a productos"><Arrow down/></a>
       </section>
       <Catalogue/>
+      <Catalogues/>
       <section id="nosotros" className="about"><div className="wrap about-inner"><div><p className="kicker"><span/>Nosotros</p><h2 className="font-serif">Tu casa en el mundo del café.</h2></div><p>Reunimos calidad, experiencia y el respaldo de un equipo que cree en ti y en lo que estás construyendo.</p></div></section>
     </main><footer className="wrap"><Brand/><p>Baja Coffee Services · México</p></footer>
   </>;
