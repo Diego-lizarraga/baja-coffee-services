@@ -1,84 +1,22 @@
+import Image from 'next/image';
+import { Brand, Arrow, Catalogue } from './coffee';
+
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#F5F2EB] text-[#242820]">
-      <header className="flex flex-wrap items-center justify-between gap-6 px-8 py-8 md:px-16 border-b border-black/10">
-        <h1 className="text-2xl font-bold tracking-widest">
-          BAJA COFFEE
-          <span className="block text-xs tracking-[0.4em]">
-            SERVICES
-          </span>
-        </h1>
-
-        <nav className="flex flex-wrap gap-6 text-sm">
-          <a href="#">Inicio</a>
-          <a href="#productos">Productos</a>
-          <a href="#nosotros">Nosotros</a>
-        </nav>
-      </header>
-
-      <section className="px-8 md:px-16 py-28 max-w-6xl">
-        <p className="uppercase tracking-[0.3em] text-sm mb-8">
-          Todo para tu cafetería
-        </p>
-
-        <h2 className="text-5xl md:text-8xl font-serif leading-tight">
-          El café es nuestra pasión.
-          <br />
-          Tu negocio, nuestro compromiso.
-        </h2>
-
-        <p className="mt-8 max-w-xl text-lg leading-relaxed">
-          Encuentra productos, maquinaria y soluciones
-          profesionales para llevar tu cafetería al
-          siguiente nivel.
-        </p>
-
-        <a href="#productos"
-          className="inline-block mt-10 bg-[#242820] text-white px-8 py-4">
-          Explorar productos
-        </a>
+  return <>
+    <header id="inicio" className="masthead"><div className="wrap mast-inner"><Brand/><nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#nosotros">Nosotros</a></nav></div></header>
+    <main>
+      <section className="hero" aria-labelledby="hero-title">
+        <Image className="cover" src="/images/portada.jpg" alt="Preparación artesanal de café filtrado" fill sizes="100vw" preload />
+        <div className="shade"/><div className="wrap hero-inner"><div className="intro">
+          <p className="kicker"><span/>Todo para tu cafetería</p>
+          <h1 id="hero-title" className="font-serif">El café es nuestra pasión.<br/><em>Tu negocio, nuestro<br className="desktop-break"/> compromiso.</em></h1>
+          <p className="summary">Encuentra productos, maquinaria y soluciones profesionales para llevar tu cafetería al siguiente nivel.</p>
+          <a className="cta" href="#productos">Explorar productos <Arrow/></a>
+        </div></div>
+        <a className="down" href="#productos" aria-label="Ir a productos"><Arrow down/></a>
       </section>
-
-      <section id="productos"
-        className="bg-white px-8 md:px-16 py-20">
-        <h2 className="text-4xl font-serif mb-12">
-          Todo en un solo lugar.
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            "Café de especialidad",
-            "Jarabes y salsas",
-            "Matcha, tés y tisanas",
-            "Maquinaria profesional",
-            "Vasos y accesorios",
-            "Polvos y bases"
-          ].map((producto) => (
-            <div key={producto}
-              className="bg-[#F5F2EB] p-10 border border-black/5">
-              <h3 className="text-xl font-medium">
-                {producto}
-              </h3>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="nosotros"
-        className="bg-[#242820] text-white px-8 md:px-16 py-24">
-        <h2 className="text-4xl font-serif mb-6">
-          Tu casa en el mundo del café.
-        </h2>
-        <p className="max-w-2xl leading-relaxed">
-          Reunimos calidad, experiencia y el respaldo
-          de un equipo que cree en ti y en lo que
-          estás construyendo.
-        </p>
-      </section>
-
-      <footer className="px-8 py-8 text-center text-sm">
-        Baja Coffee Services · México
-      </footer>
-    </main>
-  );
+      <Catalogue/>
+      <section id="nosotros" className="about"><div className="wrap about-inner"><div><p className="kicker"><span/>Nosotros</p><h2 className="font-serif">Tu casa en el mundo del café.</h2></div><p>Reunimos calidad, experiencia y el respaldo de un equipo que cree en ti y en lo que estás construyendo.</p></div></section>
+    </main><footer className="wrap"><Brand/><p>Baja Coffee Services · México</p></footer>
+  </>;
 }
